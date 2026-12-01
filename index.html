@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>یونسکو در یک نگاه — تاریخچه فکری، اهداف راهبردی و خدمات جهانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Official UNESCO color scheme adapted to Charter structure */
+      --background: #f8fafd;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf4fc;
+      --surface-container-high: #dcebfb;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(0, 114, 206, 0.18);
+      --kicker-bg: rgba(79, 168, 232, 0.16);
+      --hero-panel-bg: rgba(255, 255, 255, 0.06);
+      --hero-panel-border: rgba(185, 220, 247, 0.25);
+      --white-hover: rgba(255, 255, 255, 0.12);
+      --white-ghost: rgba(255, 255, 255, 0.14);
+      --white-ghost-hover: rgba(255, 255, 255, 0.24);
+      --policy-border: rgba(185, 220, 247, 0.22);
+
+      /* Ink */
+      --on-surface: #0b1f3a;
+      --on-surface-variant: #3e5470;
+
+      /* Rules & Outlines */
+      --outline: #0072ce;
+      --outline-variant: #c6ddf3;
+      --accent-brass: #b88a2e;
+
+      /* Accents */
+      --primary: #0055a5;
+      --on-primary: #ffffff;
+      --primary-container: #e3f0fc;
+      --on-primary-container: #003a75;
+      --secondary: #0072ce;
+      --navy-deep: #081e3f;
+      --navy-mid: #103264;
+      --accent-light: #4fa8e8;
+      --accent-pale: #b9dcf7;
+      --tertiary: #17624b;
+      --tertiary-soft: #e6f4ef;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & Focus */
+      --positive: #17624b;
+      --warning: #9a6700;
+      --focus: #0072ce;
+
+      /* Data Series */
+      --data-1: #0072ce;
+      --data-2: #0055a5;
+      --data-3: #081e3f;
+      --data-4: #4fa8e8;
+      --data-context: #c6ddf3;
+
+      /* Fonts */
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84375rem);
+
+      /* Shape & Charter Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --unesco-rule: 2px solid var(--outline);
+      --navy-rule: 2px solid var(--primary);
+      --hairline: 1px solid var(--outline-variant);
+      --shadow-card: 0 8px 24px rgba(8, 30, 63, 0.06);
+      --shadow-elevated: 0 14px 36px rgba(0, 85, 165, 0.12);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 260ms;
+      --dur-long: 520ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Glass Sticky Navigation Bar (<nav>, NOT <header>) */
+    .glass-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .glass-nav.scrolled {
+      box-shadow: var(--shadow-card);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 1rem;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+    }
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      border-radius: var(--rounded);
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom-color: var(--secondary);
+    }
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--navy-deep);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      gap: var(--space-xs);
+    }
+
+    /* Full-bleed Navy Charter Title Band (<header>) */
+    .title-band {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 55%, var(--primary) 100%);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-2xl);
+      border-bottom: 4px solid var(--secondary);
+      position: relative;
+      overflow-x: clip;
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .title-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--kicker-bg);
+      border: 1px solid var(--accent-light);
+      border-radius: var(--rounded);
+      color: var(--accent-pale);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.28;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md);
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.7;
+      color: var(--accent-pale);
+      margin: 0 0 var(--space-lg);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--secondary);
+      color: var(--on-primary);
+      border: 1px solid var(--accent-light);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-hero-primary:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--accent-pale);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-hero-secondary:hover {
+      background: var(--white-hover);
+    }
+    .hero-visual-panel {
+      background: var(--hero-panel-bg);
+      border: 1px solid var(--hero-panel-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .hero-visual-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-caption {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--accent-pale);
+      text-align: center;
+    }
+
+    /* Event Banner inside Flow (2026 Xiamen Announcement from Source) */
+    .event-notice {
+      max-width: 1200px;
+      margin: calc(-1 * var(--space-lg)) auto 0;
+      padding: 0 var(--space-lg);
+      position: relative;
+      z-index: 10;
+    }
+    .event-notice-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .event-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      font-weight: 500;
+      flex: 1 1 320px;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-2xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Headings (Charter Brass/Blue Top Rule + Hairline Bottom) */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--unesco-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-head-main {
+      max-width: 72ch;
+    }
+    .section-kicker {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.32;
+      color: var(--navy-deep);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Key Figures Strip (Charter Statement Figures) */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .figure-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-elevated);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--navy-deep);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Two-column Asymmetric Constitution & Core Functions Layout */
+    .mission-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .constitution-quote-card {
+      background: var(--navy-deep);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border-right: 4px solid var(--accent-light);
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+    }
+    .quote-mark-svg {
+      width: 36px;
+      height: 36px;
+      margin-bottom: var(--space-sm);
+      color: var(--accent-light);
+    }
+    .constitution-quote-card blockquote {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+      line-height: 1.85;
+      color: var(--on-primary);
+    }
+    .quote-source {
+      font-size: var(--label-size);
+      color: var(--accent-pale);
+      border-top: 1px solid var(--hero-panel-border);
+      padding-top: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pillar-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .pillar-item h3 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--navy-deep);
+    }
+    .pillar-item p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Milestone Timeline */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .timeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      position: relative;
+      padding-right: var(--space-md);
+      border-right: 2px solid var(--outline-variant);
+    }
+    .timeline-step-btn {
+      text-align: right;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      min-height: 56px;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .timeline-step-btn::before {
+      content: '';
+      position: absolute;
+      right: calc(-1 * var(--space-md) - 7px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .timeline-step-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .timeline-step-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-card);
+    }
+    .timeline-step-btn.active::before {
+      background: var(--primary);
+      transform: translateY(-50%) scale(1.2);
+    }
+    .step-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy-deep);
+    }
+    .timeline-detail-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-card);
+    }
+    .timeline-detail-svg {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .timeline-detail-svg svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .timeline-detail-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      color: var(--navy-deep);
+      margin: 0 0 var(--space-sm);
+    }
+    .timeline-detail-card p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .timeline-highlights {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timeline-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+    }
+
+    /* Tripartite Governance Section */
+    .governance-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .governance-diagram-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .governance-diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .governance-cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .gov-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      text-align: right;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .gov-card:hover, .gov-card.active {
+      background: var(--primary-container);
+      border-color: var(--secondary);
+    }
+    .gov-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .gov-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--navy-deep);
+    }
+    .gov-badge {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .gov-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Filter Chips & Interactive 3D Flip Cards (8 Expertise Domains) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--secondary);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .flip-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .flip-card {
+      perspective: 1100px;
+      min-height: 310px;
+      position: relative;
+    }
+    .flip-card.hidden-card {
+      display: none;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .flip-front {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      box-shadow: var(--shadow-card);
+    }
+    .flip-back {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--primary) 100%);
+      color: var(--on-primary);
+      border: 1px solid var(--secondary);
+      transform: rotateY(180deg);
+      box-shadow: var(--shadow-elevated);
+    }
+    .flip-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .flip-cat {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .flip-front h3 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: var(--navy-deep);
+      margin: 0;
+    }
+    .flip-front p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+    .flip-back h4 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--accent-pale);
+    }
+    .flip-back p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--on-primary);
+    }
+    .flip-action-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .flip-front .flip-action-btn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-variant);
+    }
+    .flip-front .flip-action-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .flip-back .flip-action-btn {
+      background: var(--white-ghost);
+      color: var(--on-primary);
+      border: 1px solid var(--accent-pale);
+    }
+    .flip-back .flip-action-btn:hover {
+      background: var(--white-ghost-hover);
+    }
+
+    /* Offline Slide Showcase Gallery: UNESCO's Tapestry of Peace */
+    .showcase-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .showcase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slide-stage {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .slide-frame {
+      background: var(--navy-deep);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .slide-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .slide-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .slide-meta-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin: 0 0 var(--space-xs);
+    }
+    .slide-meta-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      max-width: 65ch;
+    }
+    .slide-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .slide-thumb-btn {
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: right;
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .slide-thumb-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .slide-thumb-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .thumb-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .thumb-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+    .gallery-grid-view {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .gallery-grid-view.active {
+      display: grid;
+    }
+    .slide-stage.hidden-stage {
+      display: none;
+    }
+    .gallery-plate-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-plate-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .gallery-plate-body {
+      padding: var(--space-md);
+    }
+    .gallery-plate-body h3 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--navy-deep);
+    }
+    .gallery-plate-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Global Networks & Specialized Portals Table/Directory */
+    .networks-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .chart-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--navy-deep);
+      margin: 0 0 var(--space-xs);
+    }
+    .chart-sub {
+      margin: 0 0 var(--space-md);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .svg-chart-wrap {
+      min-height: 250px;
+    }
+    .svg-chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .directory-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .directory-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .directory-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .directory-item {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .directory-item strong {
+      font-size: 0.92rem;
+      color: var(--navy-deep);
+    }
+    .directory-item span {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Accordion FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .faq-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .faq-item.open {
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-card);
+    }
+    .faq-trigger {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .faq-trigger:hover {
+      background: var(--surface-container);
+    }
+    .faq-chevron {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-panel {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-deep);
+      color: var(--accent-pale);
+      border-top: 4px solid var(--secondary);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .footer-inner h3 {
+      font-family: var(--font-headline);
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm);
+      font-size: 1.2rem;
+    }
+    .footer-inner p {
+      margin: 0 0 var(--space-sm);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .footer-policy-box {
+      background: var(--hero-panel-bg);
+      border: 1px solid var(--policy-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .title-band-inner,
+      .mission-layout,
+      .timeline-shell,
+      .governance-grid,
+      .networks-split,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: var(--space-sm);
+        border-top: var(--hairline);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: var(--space-sm) var(--space-md);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-xl) var(--space-md);
+        gap: var(--space-xl);
+      }
+      .timeline-steps {
+        padding-right: 0;
+        border-right: none;
+      }
+      .timeline-step-btn::before {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glass Sticky Navigation Bar -->
+  <nav class="glass-nav" id="main-nav" aria-label="ناوبری اصلی صفحه">
+    <div class="nav-inner">
+      <a href="#top" class="brand-link">
+        <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="4" fill="var(--primary)" />
+          <path d="M8 14L20 7L32 14H8Z" fill="var(--on-primary)" />
+          <rect x="10" y="16" width="3.5" height="12" fill="var(--on-primary)" />
+          <rect x="18.25" y="16" width="3.5" height="12" fill="var(--on-primary)" />
+          <rect x="26.5" y="16" width="3.5" height="12" fill="var(--on-primary)" />
+          <rect x="8" y="30" width="24" height="3" fill="var(--accent-pale)" />
+        </svg>
+        <span>پژوهش‌نامه تعاملی یونسکو</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-expanded="false" aria-controls="nav-menu" onclick="toggleMobileNav()">
+        <span>فهرست</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#mission" data-nav="mission">بنیان و اساسنامه</a></li>
+        <li><a href="#timeline" data-nav="timeline">سیر مأموریت</a></li>
+        <li><a href="#governance" data-nav="governance">ساختار راهبری</a></li>
+        <li><a href="#expertise" data-nav="expertise">حوزه‌های تخصصی</a></li>
+        <li><a href="#tapestry-gallery" data-nav="tapestry-gallery">بافتار صلح</a></li>
+        <li><a href="#global-network" data-nav="global-network">شبکه جهانی</a></li>
+        <li><a href="#faq" data-nav="faq">پرسش‌های متداول</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Static Charter Title Band (<header>) -->
+  <header class="title-band" id="top">
+    <div class="title-band-inner">
+      <div>
+        <div class="title-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>سازمان آموزشی، علمی و فرهنگی ملل متحد (<bdi dir="ltr">UNESCO</bdi>)</span>
+        </div>
+        <h1>پیوند میان مردم برای ساختن صلح پایدار</h1>
+        <p class="lede">
+          آژانس تخصصی سازمان ملل متحد برای تقویت همکاری‌های بین‌المللی در حوزه‌های آموزش، علم، فرهنگ و اطلاعات؛ نهادی که با تدوین استانداردها، تولید ابزارها و توسعه دانش، در کنار ۱۹۴ کشور عضو به بزرگ‌ترین چالش‌های زمانه پاسخ می‌دهد.
+        </p>
+        <div class="hero-actions">
+          <a href="#expertise" class="btn-hero-primary">کاوش در ۸ حوزه تخصصی</a>
+          <a href="#tapestry-gallery" class="btn-hero-secondary">نمایشگاه برداری بافتار صلح</a>
+        </div>
+      </div>
+
+      <!-- Offline Inline Vector Emblematic Architecture Diagram -->
+      <div class="hero-visual-panel" aria-label="نمودار برداری ستون‌های چهارگانه مأموریت یونسکو">
+        <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دیاگرام همبستگی فکری و اخلاقی و چهار ستون آموزش، علم، فرهنگ و اطلاعات">
+          <defs>
+            <linearGradient id="heroDomeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--secondary)" />
+              <stop offset="100%" stop-color="var(--accent-light)" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="520" height="340" rx="8" fill="var(--navy-deep)" />
+          <circle cx="260" cy="170" r="145" fill="none" stroke="var(--accent-light)" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="260" cy="170" r="110" fill="none" stroke="var(--accent-pale)" stroke-opacity="0.25" stroke-width="1" />
+          <!-- Pediment / Roof -->
+          <polygon points="70,115 260,36 450,115" fill="url(#heroDomeGrad)" stroke="var(--accent-pale)" stroke-width="1.5" />
+          <text x="260" y="92" text-anchor="middle" fill="var(--on-primary)" font-size="15" font-weight="700" font-family="Vazirmatn, sans-serif">همبستگی فکری و اخلاقی بشریت</text>
+          <!-- Architrave -->
+          <rect x="70" y="118" width="380" height="22" rx="2" fill="var(--primary)" stroke="var(--accent-pale)" stroke-width="1" />
+          <text x="260" y="133" text-anchor="middle" fill="var(--accent-pale)" font-size="11.5" font-weight="600" font-family="Vazirmatn, sans-serif">تدوین استانداردها · تولید ابزارها · توسعه دانش</text>
+          <!-- 4 Columns -->
+          <g>
+            <rect x="92" y="148" width="66" height="122" rx="3" fill="var(--navy-mid)" stroke="var(--accent-light)" stroke-width="1.5" />
+            <text x="125" y="205" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">آموزش</text>
+            <text x="125" y="226" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">یادگیری</text>
+            <text x="125" y="241" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">مادام‌العمر</text>
+          </g>
+          <g>
+            <rect x="182" y="148" width="66" height="122" rx="3" fill="var(--navy-mid)" stroke="var(--accent-light)" stroke-width="1.5" />
+            <text x="215" y="205" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">علم</text>
+            <text x="215" y="226" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">پایداری و</text>
+            <text x="215" y="241" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">تنوع زیستی</text>
+          </g>
+          <g>
+            <rect x="272" y="148" width="66" height="122" rx="3" fill="var(--navy-mid)" stroke="var(--accent-light)" stroke-width="1.5" />
+            <text x="305" y="205" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">فرهنگ</text>
+            <text x="305" y="226" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">پاسداری از</text>
+            <text x="305" y="241" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">میراث و هنر</text>
+          </g>
+          <g>
+            <rect x="362" y="148" width="66" height="122" rx="3" fill="var(--navy-mid)" stroke="var(--accent-light)" stroke-width="1.5" />
+            <text x="395" y="205" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">اطلاعات</text>
+            <text x="395" y="226" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">آزادی بیان و</text>
+            <text x="395" y="241" text-anchor="middle" fill="var(--accent-pale)" font-size="10" font-family="Vazirmatn, sans-serif">حکمرانی دیجیتال</text>
+          </g>
+          <!-- Plinth Base -->
+          <rect x="64" y="274" width="392" height="16" rx="2" fill="var(--secondary)" />
+          <rect x="52" y="294" width="416" height="18" rx="2" fill="var(--primary)" stroke="var(--accent-light)" stroke-width="1" />
+          <text x="260" y="307" text-anchor="middle" fill="var(--on-primary)" font-size="11.5" font-weight="700" font-family="Vazirmatn, sans-serif">۱۹۴ کشور عضو · ۵۳ دفتر میدانی · ۲۰۱ کمیسیون ملی · ۱۳۸ مؤسسه و مرکز</text>
+        </svg>
+        <p class="hero-caption">نمایش برداری آفلاین از چهار ستون بنیادین مأموریت یونسکو و شبکه همکاران جهانی</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Documented 2026 Event Notice from Source -->
+  <div class="event-notice">
+    <div class="event-notice-card reveal">
+      <span class="event-badge">رویداد شاخص ۲۰۲۶</span>
+      <p class="event-text">
+        بیست‌ویکمین نشست کمیته بین‌دولتی پاسداری از میراث فرهنگی ناملموس از ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶ (<bdi dir="ltr">30 November – 5 December 2026</bdi>) در شهر شیامن چین (<bdi dir="ltr">Xiamen, China</bdi>) برگزار می‌شود.
+      </p>
+    </div>
+  </div>
+
+  <main class="page-grid">
+
+    <!-- Key Statement Figures -->
+    <section class="section-block reveal" aria-label="شاخص‌های حضور جهانی یونسکو">
+      <div class="figures-grid">
+        <article class="figure-card">
+          <div class="figure-label">گستره عضویت بین‌المللی</div>
+          <p class="figure-value" data-count-to="194">۱۹۴</p>
+          <p class="figure-note">کشور عضو مشارکت‌کننده در تعیین خط‌مشی‌ها و برنامه‌های جهانی</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">پشتیبانی منطقه‌ای و محلی</div>
+          <p class="figure-value" data-count-to="53">۵۳</p>
+          <p class="figure-note">دفتر میدانی فعال برای تبدیل ایده‌های جهانی به اقدام محلی</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">پیوند با جوامع ملی</div>
+          <p class="figure-value" data-count-to="201">۲۰۱</p>
+          <p class="figure-note">کمیسیون ملی به عنوان پل ارتباطی دولت‌ها، نهادها و جامعه مدنی</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">مراکز پژوهشی و آموزشی</div>
+          <p class="figure-value" data-count-to="138">۱۳۸</p>
+          <p class="figure-note">مؤسسه و مرکز تخصصی در شبکه همکاری‌های علمی و فرهنگی</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Constitution & Core Functions -->
+    <section class="section-block reveal" id="mission">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۱ · فلسفه وجودی و کارکردهای بنیادین</span>
+          <h2>صلح باید بر همبستگی فکری و اخلاقی بشریت بنا شود</h2>
+          <p class="section-lead">
+            اساسنامه یونسکو صلح پایدار را فراتر از توافق‌های سیاسی و اقتصادی دولت‌ها تعریف می‌کند و کارکردهای بنیادین سازمان را به گونه‌ای می‌چیند که ایده‌های بین‌المللی به سیاست‌ها و اقدامات ملموس در زندگی روزمره مردم تبدیل شوند.
+          </p>
+        </div>
+      </div>
+
+      <div class="mission-layout">
+        <article class="constitution-quote-card">
+          <svg class="quote-mark-svg" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+            <path d="M14 8H6C4.9 8 4 8.9 4 10V18C4 19.1 4.9 20 6 20H11L9 28H13L15 20V10C15 8.9 14.1 8 14 8ZM30 8H22C20.9 8 20 8.9 20 10V18C20 19.1 20.9 20 22 20H27L25 28H29L31 20V10C31 8.9 30.1 8 30 8Z" />
+          </svg>
+          <blockquote>
+            «صلحی که منحصراً بر ترتیبات سیاسی و اقتصادی دولت‌ها استوار باشد، صلحی نخواهد بود که بتواند حمایت یکپارچه، پایدار و صمیمانه ملت‌های جهان را به دست آورد، [...] بنابراین، صلح اگر قرار است شکست نخورد، باید بر همبستگی فکری و اخلاقی بشریت بنا شود.»
+          </blockquote>
+          <div class="quote-source">
+            <span>برگرفته از متن اساسنامه یونسکو (<bdi dir="ltr">UNESCO Constitution</bdi>)</span>
+            <span>منبع: اسناد معرفی یونسکو</span>
+          </div>
+        </article>
+
+        <div class="pillars-stack">
+          <div class="pillar-item">
+            <h3>کارکردهای بنیادین (<bdi dir="ltr">Core Functions</bdi>)</h3>
+            <p>
+              تبدیل گفت‌وگوهای میان تصمیم‌گیرندگان به دستاوردهای ملموس برای مردم؛ جایی که ایده‌های بین‌المللی به سیاست‌ها، برنامه‌ها و اقدامات محلی بهبوددهنده زندگی روزمره تبدیل می‌شوند.
+            </p>
+          </div>
+          <div class="pillar-item">
+            <h3>اهداف راهبردی (<bdi dir="ltr">Strategic Objectives</bdi>)</h3>
+            <p>
+              راهبرد یونسکو با تعریف اهداف مشخص در حوزه‌های آموزش، محیط‌زیست، انسجام اجتماعی و فناوری به چالش‌های جهانی پاسخ می‌دهد و جهانی برابرتر را پرورش می‌دهد.
+            </p>
+          </div>
+          <div class="pillar-item">
+            <h3>پنج نمونه عینی از مأموریت‌های معاصر</h3>
+            <p>
+              حفاظت از تنوع زیستی، پاسخ به چالش‌ها و فرصت‌های هوش مصنوعی، پیشبرد آموزش باکیفیت، پاسداری از میراث بشری و تضمین دسترسی همگانی به اطلاعات معتبر.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Milestone Timeline -->
+    <section class="section-block reveal" id="timeline">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۲ · خط زمانی تحول مأموریت و اقدام</span>
+          <h2>از بنیان‌گذاری فکری در اساسنامه تا پاسخ به چالش‌های ۲۰۲۶</h2>
+          <p class="section-lead">
+            هر ایستگاه در مسیر نهادی یونسکو نشان می‌دهد که چگونه اندیشه همبستگی اخلاقی به ساختار راهبری، شبکه میدانی و اولویت‌های معاصر در زمینه هوش مصنوعی و میراث فرهنگی گره خورده است.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="timeline-steps" role="tablist" aria-label="مراحل سیر مأموریت یونسکو">
+          <button type="button" class="timeline-step-btn active" role="tab" aria-selected="true" data-step="0" onclick="selectTimelineStep(0)">
+            <span class="step-tag">ایستگاه نخست · بنیان حقوقی</span>
+            <span class="step-title">تصویب اساسنامه و تعریف همبستگی فکری</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="1" onclick="selectTimelineStep(1)">
+            <span class="step-tag">ایستگاه دوم · ساختار راهبری</span>
+            <span class="step-title">استقرار سه‌ضلعی کنفرانس عمومی، هیئت اجرایی و دبیرخانه</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="2" onclick="selectTimelineStep(2)">
+            <span class="step-tag">ایستگاه سوم · حضور جهانی</span>
+            <span class="step-title">هم‌افزایی ۱۹۴ کشور عضو با ۵۳ دفتر میدانی و ۲۰۱ کمیسیون ملی</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="3" onclick="selectTimelineStep(3)">
+            <span class="step-tag">ایستگاه چهارم · اولویت‌های معاصر</span>
+            <span class="step-title">پاسخ به هوش مصنوعی، تنوع زیستی و دو اولویت آفریقا و برابری جنسیتی</span>
+          </button>
+          <button type="button" class="timeline-step-btn" role="tab" aria-selected="false" data-step="4" onclick="selectTimelineStep(4)">
+            <span class="step-tag">ایستگاه پنجم · افق ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶</span>
+            <span class="step-title">بیست‌ویکمین نشست کمیته میراث فرهنگی ناملموس در شیامن</span>
+          </button>
+        </div>
+
+        <article class="timeline-detail-card" id="timeline-detail-panel" role="tabpanel">
+          <div class="timeline-detail-svg" id="timeline-svg-host"></div>
+          <span class="section-kicker" id="timeline-detail-tag">ایستگاه نخست · بنیان حقوقی</span>
+          <h3 id="timeline-detail-title">تصویب اساسنامه و تعریف همبستگی فکری</h3>
+          <p id="timeline-detail-desc"></p>
+          <ul class="timeline-highlights" id="timeline-detail-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Governance Architecture -->
+    <section class="section-block reveal" id="governance">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۳ · معماری تصمیم‌گیری و اجرا</span>
+          <h2>راهبری یونسکو بر دوش سه رکن همکار استوار است</h2>
+          <p class="section-lead">
+            سه نهاد اصلی با تقسیم کار شفاف، سیاست‌گذاری کلان، نظارت بر اجرا و راهبری برنامه‌های آموزشی، علمی، فرهنگی و ارتباطی را پیش می‌برند. روی هر رکن کلیک کنید تا نقش آن در نمودار برجسته شود.
+          </p>
+        </div>
+      </div>
+
+      <div class="governance-grid">
+        <div class="governance-diagram-box">
+          <svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار تعاملی سه رکن راهبری یونسکو: کنفرانس عمومی، هیئت اجرایی و دبیرخانه">
+            <rect x="0" y="0" width="480" height="340" rx="6" fill="var(--surface-container)" />
+            <!-- Connecting Arrows -->
+            <path d="M240 108 L130 184" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4" />
+            <path d="M240 108 L350 184" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4" />
+            <path d="M185 232 L295 232" stroke="var(--primary)" stroke-width="2.5" />
+            <!-- Central Label -->
+            <circle cx="240" cy="178" r="34" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <text x="240" y="175" text-anchor="middle" fill="var(--navy-deep)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">چهار حوزه</text>
+            <text x="240" y="191" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="600" font-family="Vazirmatn, sans-serif">همکاری</text>
+
+            <!-- Node 0: General Conference -->
+            <g id="gov-node-0" style="cursor: pointer;" onclick="selectGovBody(0)">
+              <rect x="115" y="28" width="250" height="80" rx="6" fill="var(--primary)" stroke="var(--navy-deep)" stroke-width="2" />
+              <text x="240" y="60" text-anchor="middle" fill="var(--on-primary)" font-size="15" font-weight="700" font-family="Vazirmatn, sans-serif">کنفرانس عمومی</text>
+              <text x="240" y="83" text-anchor="middle" fill="var(--accent-pale)" font-size="11.5" font-family="Vazirmatn, sans-serif">نمایندگان همه کشورهای عضو · تعیین خطوط اصلی کار</text>
+            </g>
+
+            <!-- Node 1: Executive Board -->
+            <g id="gov-node-1" style="cursor: pointer;" onclick="selectGovBody(1)">
+              <rect x="26" y="190" width="184" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="118" y="226" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">هیئت اجرایی</text>
+              <text x="118" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">نظارت مستمر بر اجرای</text>
+              <text x="118" y="264" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">برنامه‌های مصوب سازمان</text>
+            </g>
+
+            <!-- Node 2: Secretariat -->
+            <g id="gov-node-2" style="cursor: pointer;" onclick="selectGovBody(2)">
+              <rect x="270" y="190" width="184" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <text x="362" y="226" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">دبیرخانه و مدیرکل</text>
+              <text x="362" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">اجرای عملی برنامه‌ها تحت</text>
+              <text x="362" y="264" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">اختیار مدیرکل سازمان</text>
+            </g>
+
+            <text x="240" y="318" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="600" font-family="Vazirmatn, sans-serif">پیشبرد هماهنگ در آموزش، علوم، فرهنگ و ارتباطات</text>
+          </svg>
+        </div>
+
+        <div class="governance-cards">
+          <button type="button" class="gov-card active" data-gov="0" onclick="selectGovBody(0)">
+            <div class="gov-card-head">
+              <span class="gov-card-title">کنفرانس عمومی (<bdi dir="ltr">General Conference</bdi>)</span>
+              <span class="gov-badge">سیاست‌گذاری کلان</span>
+            </div>
+            <p>با حضور نمایندگان تمامی ۱۹۴ کشور عضو تشکیل می‌شود و خطوط اصلی و اولویت‌های کلان کاری یونسکو را تعیین می‌کند.</p>
+          </button>
+          <button type="button" class="gov-card" data-gov="1" onclick="selectGovBody(1)">
+            <div class="gov-card-head">
+              <span class="gov-card-title">هیئت اجرایی (<bdi dir="ltr">Executive Board</bdi>)</span>
+              <span class="gov-badge">نظارت و پیگیری</span>
+            </div>
+            <p>بر حُسن اجرای برنامه‌های سازمان و انطباق عملکردها با تصمیمات کنفرانس عمومی نظارت دقیق دارد.</p>
+          </button>
+          <button type="button" class="gov-card" data-gov="2" onclick="selectGovBody(2)">
+            <div class="gov-card-head">
+              <span class="gov-card-title">دبیرخانه تحت اختیار مدیرکل (<bdi dir="ltr">Secretariat</bdi>)</span>
+              <span class="gov-badge">اجرای عملیاتی</span>
+            </div>
+            <p>بازوی اجرایی سازمان است که تحت سرپرستی مدیرکل، برنامه‌ها، ابزارها و پروژه‌های میدانی یونسکو را به ثمر می‌رساند.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 8 Core Expertise Domains & Global Priorities (Interactive Flip Cards) -->
+    <section class="section-block reveal" id="expertise">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۴ · حوزه‌های تخصصی و اولویت‌های جهانی</span>
+          <h2>هشت محور خدمات تخصصی یونسکو در سراسر جهان</h2>
+          <p class="section-lead">
+            هر کارت زیر یکی از محورهای تخصصی یا اولویت‌های فراگیر یونسکو را نمایش می‌دهد. با کلیک یا لمس هر کارت، آن را برگردانید تا پیوند میان هدف راهبردی و کارکرد عملی آن را ببینید.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="فیلتر حوزه‌های تخصصی">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="filterExpertise('all', this)">همه ۸ محور</button>
+          <button type="button" class="filter-btn" data-filter="edu-sci" onclick="filterExpertise('edu-sci', this)">آموزش و علوم</button>
+          <button type="button" class="filter-btn" data-filter="cul-info" onclick="filterExpertise('cul-info', this)">فرهنگ و اطلاعات</button>
+          <button type="button" class="filter-btn" data-filter="priority" onclick="filterExpertise('priority', this)">اولویت‌های جهانی</button>
+        </div>
+        <span class="flip-hint">برای مشاهده پشت کارت روی دکمه «جزئیات و کارکرد» بزنید</span>
+      </div>
+
+      <div class="flip-grid" id="expertise-grid"></div>
+    </section>
+
+    <!-- Section 5: Offline Vector Gallery & Slide Showcase (UNESCO's Tapestry of Peace) -->
+    <section class="section-block reveal" id="tapestry-gallery">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۵ · گالری و نمایشگاه برداری آفلاین</span>
+          <h2>بافتار صلح یونسکو: روایت تصویری پیوندهای جهانی</h2>
+          <p class="section-lead">
+            تمامی اسلایدها، دیاگرام‌ها و پلاک‌های بصری الهام‌گرفته از مجموعه «بافتار صلح یونسکو» (<bdi dir="ltr">UNESCO's Tapestry of Peace</bdi>) به صورت کاملاً برداری (<bdi dir="ltr">SVG</bdi>) و درون‌ساخت در سند جاسازی شده‌اند تا بدون نیاز به اینترنت و بدون پیوندهای شکسته نمایش داده شوند.
+          </p>
+        </div>
+      </div>
+
+      <div class="showcase-toolbar">
+        <div class="showcase-controls">
+          <button type="button" class="filter-btn active" id="mode-stage-btn" onclick="setShowcaseMode('stage')">نمای اسلاید تعاملی</button>
+          <button type="button" class="filter-btn" id="mode-grid-btn" onclick="setShowcaseMode('grid')">نمای گالری همه اسلایدها</button>
+        </div>
+        <div class="showcase-controls" id="stage-nav-controls">
+          <button type="button" class="filter-btn" onclick="stepSlide(-1)">اسلاید قبلی</button>
+          <span class="flip-hint" id="slide-counter-label">اسلاید ۱ از ۶</span>
+          <button type="button" class="filter-btn" onclick="stepSlide(1)">اسلاید بعدی</button>
+        </div>
+      </div>
+
+      <div class="slide-stage" id="slide-stage-view">
+        <div class="slide-frame" id="active-slide-frame"></div>
+        <div class="slide-meta-bar">
+          <div>
+            <h3 class="slide-meta-title" id="active-slide-title"></h3>
+            <p class="slide-meta-desc" id="active-slide-desc"></p>
+          </div>
+        </div>
+        <div class="slide-thumbs" id="slide-thumbs-bar" role="tablist" aria-label="انتخاب اسلایدهای بافتار صلح"></div>
+      </div>
+
+      <div class="gallery-grid-view" id="gallery-grid-view"></div>
+    </section>
+
+    <!-- Section 6: Global Action, SVG Chart & Specialized Networks -->
+    <section class="section-block reveal" id="global-network">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۶ · گستره جهانی، شبکه‌ها و پورتال‌های تخصصی</span>
+          <h2>پیوند شبکه‌های مردمی و تخصصی در سرتاسر جهان</h2>
+          <p class="section-lead">
+            یونسکو علاوه بر کشورهای عضو و دفاتر میدانی، از طریق شبکه‌های آموزشی و علمی و پورتال‌های موضوعی تخصصی (از میراث جهانی تا اقیانوس‌شناسی و کتابخانه دیجیتال) با شهروندان، پژوهشگران و جوانان همکاری می‌کند.
+          </p>
+        </div>
+      </div>
+
+      <div class="networks-split">
+        <div class="chart-card">
+          <h3>مقایسه زیرساخت حضور جهانی یونسکو</h3>
+          <p class="chart-sub">نمودار برداری تعداد نهادها و واحدهای فعال همکار در سطح بین‌المللی و ملی</p>
+          <div class="svg-chart-wrap" id="global-chart-container" style="min-height: 260px;">
+            <svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار میله‌ای حضور جهانی یونسکو: ۲۰۱ کمیسیون ملی، ۱۹۴ کشور عضو، ۱۳۸ مؤسسه و مرکز، ۵۳ دفتر میدانی">
+              <!-- Gridlines -->
+              <line x1="120" y1="24" x2="120" y2="218" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="205" y1="24" x2="205" y2="218" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="290" y1="24" x2="290" y2="218" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="375" y1="24" x2="375" y2="218" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Row 1: 201 National Commissions -->
+              <text x="112" y="54" text-anchor="end" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">کمیسیون‌های ملی</text>
+              <rect x="120" y="36" width="268" height="26" rx="2" fill="var(--data-1)" />
+              <text x="396" y="54" text-anchor="start" fill="var(--navy-deep)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">۲۰۱</text>
+
+              <!-- Row 2: 194 Member States -->
+              <text x="112" y="102" text-anchor="end" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">کشورهای عضو</text>
+              <rect x="120" y="84" width="259" height="26" rx="2" fill="var(--data-2)" />
+              <text x="387" y="102" text-anchor="start" fill="var(--navy-deep)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">۱۹۴</text>
+
+              <!-- Row 3: 138 Institutes & Centres -->
+              <text x="112" y="150" text-anchor="end" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">مؤسسات و مراکز</text>
+              <rect x="120" y="132" width="184" height="26" rx="2" fill="var(--data-3)" />
+              <text x="312" y="150" text-anchor="start" fill="var(--navy-deep)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">۱۳۸</text>
+
+              <!-- Row 4: 53 Field Offices -->
+              <text x="112" y="198" text-anchor="end" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">دفاتر میدانی</text>
+              <rect x="120" y="180" width="71" height="26" rx="2" fill="var(--data-4)" />
+              <text x="199" y="198" text-anchor="start" fill="var(--navy-deep)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">۵۳</text>
+
+              <!-- Baseline Axis -->
+              <line x1="120" y1="218" x2="415" y2="218" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="120" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-family="Vazirmatn, sans-serif">۰</text>
+              <text x="205" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-family="Vazirmatn, sans-serif">۶۵</text>
+              <text x="290" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-family="Vazirmatn, sans-serif">۱۳۰</text>
+              <text x="375" y="236" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-family="Vazirmatn, sans-serif">۱۹۵</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="directory-panel">
+          <div class="directory-tabs" role="tablist" aria-label="فهرست شبکه‌ها و برنامه‌های تخصصی">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" onclick="switchDirectory('networks', this)">شبکه‌های همکار</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="switchDirectory('specialized', this)">پورتال‌ها و دهه‌های تخصصی</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="switchDirectory('involve', this)">مشارکت و فرصت‌ها</button>
+          </div>
+          <ul class="directory-list" id="directory-list-host"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Accordion FAQ -->
+    <section class="section-block reveal" id="faq">
+      <div class="section-head">
+        <div class="section-head-main">
+          <span class="section-kicker">۰۷ · پرسش‌های متداول</span>
+          <h2>پاسخ‌های روشن به پرسش‌های کلیدی درباره یونسکو</h2>
+          <p class="section-lead">
+            تمامی پاسخ‌های این بخش بر اساس متن معرفی رسمی و ساختار اسناد مرجع یونسکو تدوین شده‌اند.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faq-list-host"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>درباره این پرونده تحلیلی</h3>
+        <p>
+          این صفحه تعاملی به زبان فارسی و تماماً بر پایه متون منبع «یونسکو در یک نگاه» (<bdi dir="ltr">UNESCO in brief</bdi>) و مجموعه اسلایدهای «بافتار صلح یونسکو» (<bdi dir="ltr">UNESCO's Tapestry of Peace</bdi>) تدوین شده است. تمامی نمودارها، آیکون‌ها و اسلایدهای تصویری به صورت برداری درون‌ساخت طراحی شده‌اند تا بدون نیاز به منابع تصویر خارجی نمایش داده شوند.
+        </p>
+      </div>
+      <div class="footer-policy-box">
+        <h3>اصول شفافیت و حقوق بشری در منبع</h3>
+        <p>
+          بر اساس اطلاعات ارائه شده در منبع، یونسکو سیاست عدم مدارا در برابر هرگونه آزار و اذیت را اعمال می‌کند، از سازوکار حفاظت از حقوق بشر (رویه ۱۰۴)، تعهدات زیست‌محیطی و اجتماعی، سیاست دسترسی به اطلاعات و سازوکار پاسخگویی ذی‌نفعان (<bdi dir="ltr">SRM</bdi>) پیروی می‌نماید.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TIMELINE_DATA = [
+      {
+        tag: `ایستگاه نخست · بنیان حقوقی`,
+        title: `تصویب اساسنامه و تعریف همبستگی فکری و اخلاقی`,
+        desc: `اساسنامه یونسکو نقطه عزیمت سازمان است: صلح پایدار نمی‌تواند تنها بر ترتیبات سیاسی و اقتصادی دولت‌ها تکیه کند و باید بر همبستگی فکری و اخلاقی بشریت استوار شود.`,
+        highlights: [
+          `تأکید بر پیوند میان مردم به عنوان پایه صلح ماندگار و صادقانه`,
+          `تعریف چهار حوزه مأموریتی پیوسته: آموزش، علم، فرهنگ و اطلاعات`,
+          `تبدیل آرمان صلح به ابزارها، استانداردها و دانش مشترک جهانی`
+        ],
+        svg: `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار اساسنامه یونسکو">
+          <rect width="560" height="170" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <rect x="24" y="28" width="140" height="114" rx="4" fill="var(--navy-deep)" />
+          <text x="94" y="80" text-anchor="middle" fill="var(--accent-pale)" font-size="12" font-family="Vazirmatn, sans-serif">ترتیبات سیاسی</text>
+          <text x="94" y="100" text-anchor="middle" fill="var(--accent-pale)" font-size="12" font-family="Vazirmatn, sans-serif">و اقتصادی دولت‌ها</text>
+          <text x="94" y="122" text-anchor="middle" fill="var(--accent-light)" font-size="10.5" font-family="Vazirmatn, sans-serif">کافی نیست</text>
+          <path d="M178 85 L220 85" stroke="var(--secondary)" stroke-width="2.5" />
+          <polygon points="220,80 230,85 220,90" fill="var(--secondary)" />
+          <rect x="236" y="22" width="300" height="126" rx="6" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="386" y="64" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">همبستگی فکری و اخلاقی بشریت</text>
+          <text x="386" y="92" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">مبنای اصلی اساسنامه یونسکو</text>
+          <text x="386" y="118" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">حمایت یکپارچه، پایدار و صمیمانه ملت‌های جهان</text>
+        </svg>`
+      },
+      {
+        tag: `ایستگاه دوم · ساختار راهبری`,
+        title: `استقرار سه‌ضلعی کنفرانس عمومی، هیئت اجرایی و دبیرخانه`,
+        desc: `برای تحقق تصمیمات بین‌المللی، راهبری یونسکو میان سه نهاد با وظایف مکمل تقسیم شده است تا سیاست‌گذاری دموکراتیک، نظارت و اجرای حرفه‌ای هم‌زمان پیش بروند.`,
+        highlights: [
+          `کنفرانس عمومی: حضور نمایندگان همه کشورهای عضو برای تعیین خط‌مشی‌ها`,
+          `هیئت اجرایی: رصد و نظارت بر چگونگی اجرای برنامه‌های سازمان`,
+          `دبیرخانه: اجرای برنامه تحت هدایت و اختیار مدیرکل سازمان`
+        ],
+        svg: `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار سه رکن راهبری">
+          <rect width="560" height="170" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <rect x="24" y="42" width="152" height="86" rx="4" fill="var(--primary)" />
+          <text x="100" y="78" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">کنفرانس عمومی</text>
+          <text x="100" y="102" text-anchor="middle" fill="var(--accent-pale)" font-size="10.5" font-family="Vazirmatn, sans-serif">تعیین خطوط اصلی کار</text>
+          <line x1="176" y1="85" x2="204" y2="85" stroke="var(--secondary)" stroke-width="2" />
+          <rect x="204" y="42" width="152" height="86" rx="4" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="280" y="78" text-anchor="middle" fill="var(--navy-deep)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">هیئت اجرایی</text>
+          <text x="280" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10.5" font-family="Vazirmatn, sans-serif">نظارت بر اجرای برنامه</text>
+          <line x1="356" y1="85" x2="384" y2="85" stroke="var(--secondary)" stroke-width="2" />
+          <rect x="384" y="42" width="152" height="86" rx="4" fill="var(--navy-deep)" />
+          <text x="460" y="78" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">دبیرخانه</text>
+          <text x="460" y="102" text-anchor="middle" fill="var(--accent-pale)" font-size="10.5" font-family="Vazirmatn, sans-serif">اجرا زیر نظر مدیرکل</text>
+        </svg>`
+      },
+      {
+        tag: `ایستگاه سوم · حضور جهانی`,
+        title: `تبدیل ایده‌های بین‌المللی به اقدام محلی در ۱۹۴ کشور`,
+        desc: `کارکردهای بنیادین یونسکو گفت‌وگوهای تصمیم‌گیرندگان را از طریق شبکه گسترده‌ای از دفاتر میدانی، کمیسیون‌های ملی و مراکز پژوهشی به بهبود زندگی روزمره مردم گره می‌زنند.`,
+        highlights: [
+          `۱۹۴ کشور عضو در چهارچوب همکاری جهانی`,
+          `۵۳ دفتر میدانی برای اجرای پروژه‌های منطقه‌ای و محلی`,
+          `۲۰۱ کمیسیون ملی و ۱۳۸ مؤسسه و مرکز همکار تخصصی`
+        ],
+        svg: `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار شبکه حضور جهانی">
+          <rect width="560" height="170" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <circle cx="90" cy="85" r="46" fill="var(--primary)" />
+          <text x="90" y="82" text-anchor="middle" fill="var(--on-primary)" font-size="18" font-weight="700" font-family="Vazirmatn, sans-serif">۱۹۴</text>
+          <text x="90" y="104" text-anchor="middle" fill="var(--accent-pale)" font-size="10.5" font-family="Vazirmatn, sans-serif">کشور عضو</text>
+          <circle cx="218" cy="85" r="42" fill="var(--secondary)" />
+          <text x="218" y="82" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700" font-family="Vazirmatn, sans-serif">۵۳</text>
+          <text x="218" y="104" text-anchor="middle" fill="var(--accent-pale)" font-size="10.5" font-family="Vazirmatn, sans-serif">دفتر میدانی</text>
+          <circle cx="344" cy="85" r="44" fill="var(--navy-mid)" />
+          <text x="344" y="82" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700" font-family="Vazirmatn, sans-serif">۲۰۱</text>
+          <text x="344" y="104" text-anchor="middle" fill="var(--accent-pale)" font-size="10.5" font-family="Vazirmatn, sans-serif">کمیسیون ملی</text>
+          <circle cx="470" cy="85" r="42" fill="var(--navy-deep)" />
+          <text x="470" y="82" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700" font-family="Vazirmatn, sans-serif">۱۳۸</text>
+          <text x="470" y="104" text-anchor="middle" fill="var(--accent-pale)" font-size="10.5" font-family="Vazirmatn, sans-serif">مؤسسه و مرکز</text>
+        </svg>`
+      },
+      {
+        tag: `ایستگاه چهارم · اولویت‌های معاصر`,
+        title: `پاسخ راهبردی به هوش مصنوعی، محیط‌زیست و برابری`,
+        desc: `راهبرد یونسکو چالش‌های نوظهور قرن حاضر را هدف می‌گیرد: از اخلاق و حکمرانی هوش مصنوعی و سواد اطلاعاتی تا حفاظت از تنوع زیستی، اقیانوس‌ها، اولویت آفریقا و برابری جنسیتی.`,
+        highlights: [
+          `پاسخ به هوش مصنوعی و دفاع از بهره‌مندی همگانی از فناوری‌های نوظهور`,
+          `تقویت سواد اطلاعاتی، حفاظت از خبرنگاران و حکمرانی دیجیتال`,
+          `پیشبرد هم‌زمان «اولویت آفریقا» و «اولویت برابری جنسیتی»`
+        ],
+        svg: `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اولویت‌های راهبردی معاصر یونسکو">
+          <rect width="560" height="170" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <rect x="24" y="24" width="160" height="56" rx="4" fill="var(--primary-container)" stroke="var(--secondary)" />
+          <text x="104" y="57" text-anchor="middle" fill="var(--navy-deep)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">پاسخ به هوش مصنوعی</text>
+          <rect x="200" y="24" width="160" height="56" rx="4" fill="var(--tertiary-soft)" stroke="var(--tertiary)" />
+          <text x="280" y="57" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">حفاظت از تنوع زیستی</text>
+          <rect x="376" y="24" width="160" height="56" rx="4" fill="var(--primary-container)" stroke="var(--secondary)" />
+          <text x="456" y="57" text-anchor="middle" fill="var(--navy-deep)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">سلامت اقیانوس‌ها</text>
+          <rect x="24" y="96" width="248" height="50" rx="4" fill="var(--navy-deep)" />
+          <text x="148" y="126" text-anchor="middle" fill="var(--on-primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">اولویت جهانی آفریقا</text>
+          <rect x="288" y="96" width="248" height="50" rx="4" fill="var(--primary)" />
+          <text x="412" y="126" text-anchor="middle" fill="var(--on-primary)" font-size="12.5" font-weight="700" font-family="Vazirmatn, sans-serif">اولویت جهانی برابری جنسیتی</text>
+        </svg>`
+      },
+      {
+        tag: `ایستگاه پنجم · ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶`,
+        title: `بیست‌ویکمین نشست کمیته میراث فرهنگی ناملموس در شیامن چین`,
+        desc: `در تداوم مأموریت پاسداری از میراث زنده بشری، بیست‌ویکمین نشست کمیته بین‌دولتی پاسداری از میراث فرهنگی ناملموس از ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶ در شهر شیامن چین برگزار می‌شود.`,
+        highlights: [
+          `موضوع محوری: پاسداری از میراث فرهنگی ناملموس و فرهنگ زنده جوامع`,
+          `محل برگزاری: شهر شیامن در کشور چین`,
+          `بازه زمانی دقیق: ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶`
+        ],
+        svg: `<svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نشست بیست‌ویکم کمیته میراث فرهنگی ناملموس ۲۰۲۶">
+          <rect width="560" height="170" rx="6" fill="var(--navy-deep)" />
+          <rect x="20" y="20" width="520" height="130" rx="4" fill="none" stroke="var(--accent-light)" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="280" y="56" text-anchor="middle" fill="var(--accent-pale)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">رویداد بین‌المللی ۲۰۲۶</text>
+          <text x="280" y="88" text-anchor="middle" fill="var(--on-primary)" font-size="15.5" font-weight="700" font-family="Vazirmatn, sans-serif">بیست‌ویکمین نشست کمیته بین‌دولتی میراث فرهنگی ناملموس</text>
+          <text x="280" y="120" text-anchor="middle" fill="var(--accent-light)" font-size="13" font-weight="600" font-family="Vazirmatn, sans-serif">شیامن، چین · ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶</text>
+        </svg>`
+      }
+    ];
+
+    const EXPERTISE_CARDS = [
+      {
+        cat: `edu-sci`,
+        catLabel: `آموزش`,
+        title: `دگرگون‌سازی زندگی‌ها از طریق آموزش`,
+        frontDesc: `ترویج آموزش باکیفیت و یادگیری مادام‌العمر برای همه انسان‌ها جهت ساختن آینده‌ای بهتر.`,
+        backTitle: `کارکرد عملی در حوزه آموزش`,
+        backDesc: `یونسکو آموزش را بنیان کرامت انسانی می‌داند و از طریق شبکه مدارس وابسته (ASPnet)، برنامه UNEVOC و کرسی‌های دانشگاهی UNITWIN دسترسی به یادگیری مادام‌العمر را در سراسر جهان پشتیبانی می‌کند.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`
+      },
+      {
+        cat: `edu-sci`,
+        catLabel: `علوم طبیعی`,
+        title: `گسترش علم برای پایداری`,
+        frontDesc: `حمایت از همکاری‌های علمی برای ارتقای پایداری محیط‌زیستی و پشتیبانی از سیاست‌گذاری عمومی.`,
+        backTitle: `تنوع زیستی و علوم پایدار`,
+        backDesc: `از حفاظت از تنوع زیستی و یخچال‌های طبیعی تا پیشبرد «دهه بین‌المللی علوم برای توسعه پایدار» و علوم کرایوسفر، علم در خدمت سیاست‌های عمومی قرار می‌گیرد.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>`
+      },
+      {
+        cat: `edu-sci`,
+        catLabel: `علوم اجتماعی و انسانی`,
+        title: `ساخت جوامع عادلانه‌تر و فراگیرتر`,
+        frontDesc: `تقویت سیاست‌های اجتماعی و دفاع از بهره‌مندی همگان از فناوری‌های نوظهور.`,
+        backTitle: `پاسخ اخلاقی به فناوری و هوش مصنوعی`,
+        backDesc: `یونسکو سیاست‌های اجتماعی را تقویت می‌کند و چارچوب‌هایی تدوین می‌نماید تا فناوری‌های نوظهور — از جمله هوش مصنوعی — به سود همه شهروندان و عدالت اجتماعی عمل کنند.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>`
+      },
+      {
+        cat: `cul-info`,
+        catLabel: `فرهنگ و میراث`,
+        title: `حفاظت از میراث و پرورش خلاقیت`,
+        frontDesc: `ترویج و پاسداری از فرهنگ و میراث ملموس و ناملموس برای ساختن جوامع تاب‌آور.`,
+        backTitle: `میراث جهانی و میراث زنده`,
+        backDesc: `از فهرست میراث جهانی و میراث فرهنگی ناملموس تا پلتفرم شهرهای پایدار و «موزه مجازی اشیای فرهنگی مسروقه»، فرهنگ به عنوان ستون تاب‌آوری جوامع پاسداری می‌شود.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg>`
+      },
+      {
+        cat: `cul-info`,
+        catLabel: `ارتباطات و اطلاعات`,
+        title: `آزادی بیان و دسترسی به اطلاعات باکیفیت`,
+        frontDesc: `حمایت از سواد اطلاعاتی، حفاظت از خبرنگاران و تقویت حکمرانی دیجیتال.`,
+        backTitle: `دسترسی به اطلاعات معتبر`,
+        backDesc: `در عصر تحولات دیجیتال، یونسکو با ترویج سواد رسانه‌ای و اطلاعاتی، دفاع از امنیت روزنامه‌نگاران و استانداردسازی حکمرانی دیجیتال، از دسترسی شهروندان به اطلاعات موثق صیانت می‌کند.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>`
+      },
+      {
+        cat: `edu-sci`,
+        catLabel: `علوم دریایی (IOC)`,
+        title: `حفاظت از سلامت اقیانوس مشترک`,
+        frontDesc: `پرورش همکاری‌های بین‌المللی در علوم دریایی برای بهبود مدیریت اقیانوس‌ها برای نسل‌های آینده.`,
+        backTitle: `کمیسیون بین‌دولتی اقیانوس‌شناسی`,
+        backDesc: `کمیسیون اقیانوس‌شناسی یونسکو (IOC) همکاری علمی کشورها را برای شناخت بهتر اکوسیستم‌های دریایی و مدیریت پایدار اقیانوس مشترک زمین هماهنگ می‌کند.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="6" r="3"/></svg>`
+      },
+      {
+        cat: `priority`,
+        catLabel: `اولویت جهانی`,
+        title: `حمایت از توسعه آفریقا (اولویت آفریقا)`,
+        frontDesc: `تمرکز ویژه بر آموزش، فرهنگ و نوآوری برای توانمندسازی جوامع آفریقایی و تقویت تاب‌آوری.`,
+        backTitle: `توانمندسازی و نوآوری در آفریقا`,
+        backDesc: `از طریق برنامه فراگیر «اولویت آفریقا»، یونسکو سرمایه‌گذاری‌های دانشی را بر آموزش جوانان، پاسداری از فرهنگ بومی و شکوفایی نوآوری متمرکز می‌کند.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`
+      },
+      {
+        cat: `priority`,
+        catLabel: `اولویت جهانی`,
+        title: `توانمندسازی از طریق برابری جنسیتی`,
+        frontDesc: `توانمندسازی زنان و مردان از طریق آموزش، شمول اجتماعی و فرصت‌های برابر در همه حوزه‌ها.`,
+        backTitle: `اولویت برابری جنسیتی`,
+        backDesc: `برابری جنسیتی به صورت افقی در تمامی برنامه‌های آموزش، علم، فرهنگ و اطلاعات جریان دارد تا فرصت‌های برابر و مشارکت فراگیر زنان و مردان تضمین شود.`,
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h14"/><circle cx="7" cy="14" r="2"/><circle cx="17" cy="14" r="2"/></svg>`
+      }
+    ];
+
+    const TAPESTRY_SLIDES = [
+      {
+        title: `پلاک ۱: بافتار صلح — فلسفه همبستگی در اساسنامه`,
+        desc: `نمایش گرافیکی پیوند میان «تار و پود صلح» در اساسنامه یونسکو: چرا همبستگی فکری و اخلاقی بشریت شالوده پایداری صلح است.`,
+        svg: `<svg viewBox="0 0 800 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اسلاید اول بافتار صلح: فلسفه همبستگی در اساسنامه">
+          <rect width="800" height="446" fill="var(--navy-deep)" />
+          <g stroke="var(--secondary)" stroke-opacity="0.22" stroke-width="1">
+            <line x1="0" y1="80" x2="800" y2="80" /><line x1="0" y1="160" x2="800" y2="160" />
+            <line x1="0" y1="240" x2="800" y2="240" /><line x1="0" y1="320" x2="800" y2="320" />
+            <line x1="160" y1="0" x2="160" y2="446" /><line x1="320" y1="0" x2="320" y2="446" />
+            <line x1="480" y1="0" x2="480" y2="446" /><line x1="640" y1="0" x2="640" y2="446" />
+          </g>
+          <rect x="44" y="40" width="712" height="366" rx="8" fill="none" stroke="var(--accent-light)" stroke-width="1.5" />
+          <circle cx="205" cy="223" r="110" fill="var(--primary)" fill-opacity="0.45" stroke="var(--accent-pale)" stroke-width="2" />
+          <circle cx="205" cy="223" r="72" fill="none" stroke="var(--accent-light)" stroke-width="1.5" stroke-dasharray="6 4" />
+          <polygon points="150,210 205,175 260,210" fill="var(--on-primary)" />
+          <rect x="160" y="216" width="12" height="44" fill="var(--on-primary)" />
+          <rect x="199" y="216" width="12" height="44" fill="var(--on-primary)" />
+          <rect x="238" y="216" width="12" height="44" fill="var(--on-primary)" />
+          <rect x="150" y="264" width="110" height="8" fill="var(--accent-light)" />
+          <text x="530" y="128" text-anchor="middle" fill="var(--accent-light)" font-size="15" font-weight="700" font-family="Vazirmatn, sans-serif">اسلاید ۰۱ · بافتار صلح یونسکو</text>
+          <text x="530" y="176" text-anchor="middle" fill="var(--on-primary)" font-size="26" font-weight="700" font-family="Noto Naskh Arabic, Vazirmatn, serif">صلح از اذهان انسان‌ها آغاز می‌شود</text>
+          <text x="530" y="224" text-anchor="middle" fill="var(--accent-pale)" font-size="15" font-family="Vazirmatn, sans-serif">صلح پایدار فراتر از توافق‌های سیاسی و اقتصادی دولت‌هاست</text>
+          <text x="530" y="254" text-anchor="middle" fill="var(--accent-pale)" font-size="15" font-family="Vazirmatn, sans-serif">و بر همبستگی فکری و اخلاقی بشریت تکیه دارد.</text>
+          <rect x="375" y="294" width="310" height="54" rx="4" fill="var(--secondary)" />
+          <text x="530" y="327" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">آموزش · علم · فرهنگ · اطلاعات</text>
+        </svg>`
+      },
+      {
+        title: `پلاک ۲: تاروپود کارکردهای بنیادین (از ایده تا عمل محلی)`,
+        desc: `تبدیل گفت‌وگوهای تصمیم‌گیرندگان بین‌المللی به استانداردها، ابزارها، دانش و سیاست‌های ملموس که زندگی روزمره مردم را بهبود می‌بخشند.`,
+        svg: `<svg viewBox="0 0 800 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اسلاید دوم بافتار صلح: کارکردهای بنیادین">
+          <rect width="800" height="446" fill="var(--surface-container-low)" />
+          <rect x="0" y="0" width="800" height="74" fill="var(--navy-deep)" />
+          <text x="400" y="45" text-anchor="middle" fill="var(--on-primary)" font-size="22" font-weight="700" font-family="Noto Naskh Arabic, Vazirmatn, serif">چگونه ایده‌های جهانی به اقدام محلی تبدیل می‌شوند؟</text>
+          <rect x="46" y="128" width="196" height="190" rx="6" fill="var(--primary)" />
+          <text x="144" y="182" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">گام نخست</text>
+          <text x="144" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="18" font-weight="700" font-family="Vazirmatn, sans-serif">گفت‌وگوی جهانی</text>
+          <text x="144" y="252" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">تصمیم‌گیرندگان</text>
+          <text x="144" y="274" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">۱۹۴ کشور عضو</text>
+          <polygon points="262,213 288,223 262,233" fill="var(--secondary)" />
+          <rect x="302" y="128" width="196" height="190" rx="6" fill="var(--secondary)" />
+          <text x="400" y="182" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">گام دوم</text>
+          <text x="400" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="18" font-weight="700" font-family="Vazirmatn, sans-serif">استاندارد و دانش</text>
+          <text x="400" y="252" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">تدوین معیارها</text>
+          <text x="400" y="274" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">و تولید ابزارهای علمی</text>
+          <polygon points="518,213 544,223 518,233" fill="var(--secondary)" />
+          <rect x="558" y="128" width="196" height="190" rx="6" fill="var(--navy-mid)" />
+          <text x="656" y="182" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">گام سوم</text>
+          <text x="656" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="18" font-weight="700" font-family="Vazirmatn, sans-serif">منافع ملموس</text>
+          <text x="656" y="252" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">سیاست‌ها و اقدامات</text>
+          <text x="656" y="274" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">بهبود زندگی روزمره</text>
+          <rect x="46" y="348" width="708" height="58" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+          <text x="400" y="383" text-anchor="middle" fill="var(--navy-deep)" font-size="14.5" font-weight="600" font-family="Vazirmatn, sans-serif">کارکردهای بنیادین یونسکو ایده‌های بین‌المللی را به سیاست‌های محلی پایدار پیوند می‌دهند</text>
+        </svg>`
+      },
+      {
+        title: `پلاک ۳: چرخه راهبری سه‌گانه در یونسکو`,
+        desc: `نمایش چگونگی تعامل کنفرانس عمومی، هیئت اجرایی و دبیرخانه تحت هدایت مدیرکل برای پیشبرد برنامه‌های جهانی.`,
+        svg: `<svg viewBox="0 0 800 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اسلاید سوم بافتار صلح: راهبری سه‌گانه">
+          <rect width="800" height="446" fill="var(--surface-container)" />
+          <text x="400" y="54" text-anchor="middle" fill="var(--navy-deep)" font-size="23" font-weight="700" font-family="Noto Naskh Arabic, Vazirmatn, serif">مثلث راهبری و پاسخگویی یونسکو</text>
+          <polygon points="400,115 170,350 630,350" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="8 5" />
+          <rect x="260" y="88" width="280" height="74" rx="6" fill="var(--navy-deep)" />
+          <text x="400" y="122" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700" font-family="Vazirmatn, sans-serif">کنفرانس عمومی</text>
+          <text x="400" y="146" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">نمایندگان همه کشورهای عضو · تعیین خط‌مشی‌ها</text>
+          <rect x="74" y="294" width="270" height="84" rx="6" fill="var(--primary)" />
+          <text x="209" y="330" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700" font-family="Vazirmatn, sans-serif">هیئت اجرایی</text>
+          <text x="209" y="356" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">نظارت بر اجرای دقیق برنامه‌های سازمان</text>
+          <rect x="456" y="294" width="270" height="84" rx="6" fill="var(--secondary)" />
+          <text x="591" y="330" text-anchor="middle" fill="var(--on-primary)" font-size="17" font-weight="700" font-family="Vazirmatn, sans-serif">دبیرخانه و مدیرکل</text>
+          <text x="591" y="356" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">اجرای عملی برنامه‌ها در چهار حوزه مأموریتی</text>
+          <circle cx="400" cy="248" r="48" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+          <text x="400" y="244" text-anchor="middle" fill="var(--navy-deep)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">هم‌افزایی</text>
+          <text x="400" y="264" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">نهادی</text>
+        </svg>`
+      },
+      {
+        title: `پلاک ۴: پنج محور دانش، میراث و فناوری معاصر`,
+        desc: `تصویرسازی پنج موضوع شاخص معرفی‌شده در اسناد یونسکو: تنوع زیستی، هوش مصنوعی، آموزش باکیفیت، میراث و اطلاعات معتبر.`,
+        svg: `<svg viewBox="0 0 800 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اسلاید چهارم بافتار صلح: پنج محور مأموریتی معاصر">
+          <rect width="800" height="446" fill="var(--navy-deep)" />
+          <text x="400" y="56" text-anchor="middle" fill="var(--on-primary)" font-size="22" font-weight="700" font-family="Noto Naskh Arabic, Vazirmatn, serif">پنج عرصه کلیدی اقدام یونسکو در دنیای معاصر</text>
+          <g>
+            <rect x="44" y="102" width="132" height="270" rx="6" fill="var(--primary)" stroke="var(--accent-light)" />
+            <text x="110" y="190" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">آموزش</text>
+            <text x="110" y="218" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">باکیفیت و</text>
+            <text x="110" y="240" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">مادام‌العمر</text>
+          </g>
+          <g>
+            <rect x="188" y="102" width="132" height="270" rx="6" fill="var(--tertiary)" stroke="var(--accent-pale)" />
+            <text x="254" y="190" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">حفاظت از</text>
+            <text x="254" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">تنوع زیستی</text>
+            <text x="254" y="244" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">علم و پایداری</text>
+          </g>
+          <g>
+            <rect x="334" y="102" width="132" height="270" rx="6" fill="var(--secondary)" stroke="var(--accent-pale)" />
+            <text x="400" y="190" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">پاسخ به</text>
+            <text x="400" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">هوش مصنوعی</text>
+            <text x="400" y="244" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">عدالت و فناوری</text>
+          </g>
+          <g>
+            <rect x="480" y="102" width="132" height="270" rx="6" fill="var(--navy-mid)" stroke="var(--accent-light)" />
+            <text x="546" y="190" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">پاسداری از</text>
+            <text x="546" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">میراث بشری</text>
+            <text x="546" y="244" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">فرهنگ و خلاقیت</text>
+          </g>
+          <g>
+            <rect x="624" y="102" width="132" height="270" rx="6" fill="var(--primary)" stroke="var(--accent-light)" />
+            <text x="690" y="190" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">دسترسی به</text>
+            <text x="690" y="218" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">اطلاعات معتبر</text>
+            <text x="690" y="244" text-anchor="middle" fill="var(--accent-pale)" font-size="12.5" font-family="Vazirmatn, sans-serif">آزادی بیان</text>
+          </g>
+        </svg>`
+      },
+      {
+        title: `پلاک ۵: اولویت‌های جهانی و حفاظت از اقیانوس مشترک`,
+        desc: `نمایش هم‌افزایی دو اولویت فراگیر (اولویت آفریقا و اولویت برابری جنسیتی) همراه با مأموریت علوم دریایی کمیسیون اقیانوس‌شناسی.`,
+        svg: `<svg viewBox="0 0 800 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اسلاید پنجم بافتار صلح: اولویت‌های جهانی و اقیانوس">
+          <rect width="800" height="446" fill="var(--surface-container-low)" />
+          <rect x="0" y="0" width="800" height="72" fill="var(--primary)" />
+          <text x="400" y="44" text-anchor="middle" fill="var(--on-primary)" font-size="22" font-weight="700" font-family="Noto Naskh Arabic, Vazirmatn, serif">اولویت‌های فراگیر و پاسداری از اقیانوس مشترک</text>
+          <rect x="44" y="102" width="340" height="164" rx="6" fill="var(--navy-deep)" />
+          <text x="214" y="156" text-anchor="middle" fill="var(--accent-light)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">اولویت جهانی اول</text>
+          <text x="214" y="192" text-anchor="middle" fill="var(--on-primary)" font-size="20" font-weight="700" font-family="Vazirmatn, sans-serif">حمایت از توسعه آفریقا</text>
+          <text x="214" y="226" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">تمرکز بر آموزش، فرهنگ، نوآوری و تاب‌آوری جوامع</text>
+          <rect x="416" y="102" width="340" height="164" rx="6" fill="var(--secondary)" />
+          <text x="586" y="156" text-anchor="middle" fill="var(--accent-pale)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">اولویت جهانی دوم</text>
+          <text x="586" y="192" text-anchor="middle" fill="var(--on-primary)" font-size="20" font-weight="700" font-family="Vazirmatn, sans-serif">توانمندسازی و برابری جنسیتی</text>
+          <text x="586" y="226" text-anchor="middle" fill="var(--accent-pale)" font-size="13" font-family="Vazirmatn, sans-serif">فرصت‌های برابر و شمول زنان و مردان در همه بخش‌ها</text>
+          <rect x="44" y="288" width="712" height="122" rx="6" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2" />
+          <path d="M84 366 Q164 342 244 366 T404 366 T564 366 T716 366" fill="none" stroke="var(--secondary)" stroke-width="3" />
+          <text x="400" y="330" text-anchor="middle" fill="var(--navy-deep)" font-size="18" font-weight="700" font-family="Vazirmatn, sans-serif">حفاظت از سلامت اقیانوس مشترک برای نسل‌های آینده (IOC)</text>
+          <text x="400" y="392" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="600" font-family="Vazirmatn, sans-serif">همکاری بین‌المللی در علوم دریایی و مدیریت پایدار اقیانوس‌ها</text>
+        </svg>`
+      },
+      {
+        title: `پلاک ۶: شبکه‌های جهانی، علوم یخچال‌ها و افق ۲۰۲۶`,
+        desc: `ترسیم منظومه ابتکارهای تخصصی یونسکو: از مدارس ASPnet و کرسی‌های UNITWIN تا دهه علوم پایدار، سال حفظ یخچال‌ها و نشست ۲۰۲۶ شیامن.`,
+        svg: `<svg viewBox="0 0 800 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="اسلاید ششم بافتار صلح: منظومه شبکه‌ها و ابتکارهای تخصصی">
+          <rect width="800" height="446" fill="var(--surface-container)" />
+          <circle cx="400" cy="223" r="168" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4" />
+          <circle cx="400" cy="223" r="76" fill="var(--navy-deep)" />
+          <text x="400" y="216" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="700" font-family="Vazirmatn, sans-serif">شبکه و پورتال‌های</text>
+          <text x="400" y="240" text-anchor="middle" fill="var(--accent-pale)" font-size="14" font-family="Vazirmatn, sans-serif">تخصصی یونسکو</text>
+          <rect x="44" y="48" width="210" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="149" y="88" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">میراث جهانی و ناملموس</text>
+          <rect x="546" y="48" width="210" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="651" y="88" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">مدارس ASPnet و UNITWIN</text>
+          <rect x="44" y="330" width="210" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="149" y="370" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">حفظ یخچال‌ها و کرایوسفر</text>
+          <rect x="546" y="330" width="210" height="68" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+          <text x="651" y="370" text-anchor="middle" fill="var(--navy-deep)" font-size="14" font-weight="700" font-family="Vazirmatn, sans-serif">موزه مجازی و Datahub</text>
+          <rect x="278" y="378" width="244" height="44" rx="4" fill="var(--primary)" />
+          <text x="400" y="405" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">نشست ۲۰۲۶ شیامن چین</text>
+        </svg>`
+      }
+    ];
+
+    const DIRECTORY_DATA = {
+      networks: [
+        { name: `مدارس وابسته یونسکو (<bdi dir="ltr">ASPnet</bdi>)`, desc: `شبکه جهانی مدارس همکار در آموزش صلح و توسعه` },
+        { name: `کرسی‌ها و برنامه <bdi dir="ltr">UNITWIN</bdi>`, desc: `همبستگی و تبادل دانش میان دانشگاه‌ها` },
+        { name: `پلتفرم شهرهای پایدار`, desc: `همکاری شهری برای فرهنگ، تاب‌آوری و پایداری` },
+        { name: `مرکز بین‌المللی <bdi dir="ltr">UNEVOC</bdi>`, desc: `شبکه آموزش و تربیت فنی و حرفه‌ای` },
+        { name: `باشگاه‌ها و انجمن‌های یونسکو`, desc: `کنشگری فرهنگی و اجتماعی در سطح مردمی` },
+        { name: `سفیران حسن نیت (<bdi dir="ltr">Goodwill Ambassadors</bdi>)`, desc: `چهره‌های شناخته‌شده در ترویج پیام‌های صلح` },
+        { name: `شبکه جوانان یونسکو (<bdi dir="ltr">Youth</bdi>)`, desc: `مشارکت نسل جوان در شکل‌دهی آینده` },
+        { name: `دفاتر میدانی، مؤسسات و شرکا`, desc: `شبکه هم‌افزایی منطقه‌ای و تخصصی` }
+      ],
+      specialized: [
+        { name: `میراث جهانی (<bdi dir="ltr">World Heritage</bdi>)`, desc: `پاسداری از آثار طبیعی و فرهنگی ارزشمند بشر` },
+        { name: `میراث فرهنگی ناملموس`, desc: `حفاظت از آیین‌ها، هنرها و دانش‌های زنده` },
+        { name: `کمیسیون بین‌دولتی اقیانوس‌شناسی`, desc: `پژوهش و مدیریت مشترک اقیانوس‌ها` },
+        { name: `دهه علوم کرایوسفر و یخچال‌ها`, desc: `پایش علمی یخ‌سپهر و سال بین‌المللی حفظ یخچال‌ها` },
+        { name: `دهه علوم برای توسعه پایدار`, desc: `بسیج ظرفیت علم در مسیر پایداری جهانی` },
+        { name: `موزه مجازی اشیای فرهنگی مسروقه`, desc: `مبارزه با قاچاق اموال فرهنگی و بازیابی میراث` },
+        { name: `پلتفرم کاوش در میراث (<bdi dir="ltr">Dive into Heritage</bdi>)`, desc: `تجربه تعاملی و دیجیتال میراث جهانی` },
+        { name: `مرکز داده‌ها و کتابخانه دیجیتال`, desc: `انتشار آزاد اسناد، گزارش‌ها و شاخص‌های <bdi dir="ltr">Datahub</bdi>` }
+      ],
+      involve: [
+        { name: `فرصت‌های شغلی (<bdi dir="ltr">Careers</bdi>)`, desc: `همکاری تخصصی در ستاد و دفاتر میدانی` },
+        { name: `فلوشیپ‌ها و پژوهانه‌ها (<bdi dir="ltr">Fellowships</bdi>)`, desc: `حمایت از پژوهشگران و استعدادهای جوان` },
+        { name: `جوایز یونسکو (<bdi dir="ltr">Prizes</bdi>)`, desc: `تقدیر از دستاوردهای برتر آموزش، علم و فرهنگ` },
+        { name: `بازدید از خانه یونسکو و رویدادها`, desc: `آشنایی حضوری و برگزاری نشست‌های بین‌المللی` },
+        { name: `خبرنامه‌های تخصصی و اتاق خبر`, desc: `مرور ماهانه و سالانه دستاوردهای یونسکو` },
+        { name: `مرکز یادگیری (<bdi dir="ltr">Learning Hub</bdi>)`, desc: `منابع آموزشی و چندرسانه‌ای برای همگان` }
+      ]
+    };
+
+    const FAQ_ITEMS = [
+      {
+        q: `یونسکو دقیقاً چیست و چه حوزه‌هایی را پوشش می‌دهد؟`,
+        a: `یونسکو (<bdi dir="ltr">UNESCO</bdi>) یا «سازمان آموزشی، علمی و فرهنگی ملل متحد»، آژانس تخصصی سازمان ملل متحد است که به تقویت همکاری‌های بین‌المللی در چهار حوزه اصلی <strong>آموزش، علم، فرهنگ و اطلاعات</strong> اختصاص دارد. این سازمان با ۱۹۴ کشور عضو همکاری می‌کند و به مسائلی مانند حفاظت از تنوع زیستی، پاسخ به هوش مصنوعی، آموزش باکیفیت، پاسداری از میراث و دسترسی به اطلاعات معتبر می‌پردازد.`
+      },
+      {
+        q: `بر اساس اساسنامه یونسکو، چرا صلح نیازمند همبستگی فکری و اخلاقی است؟`,
+        a: `در متن اساسنامه یونسکو تصریح شده است که صلحی که منحصراً بر ترتیبات سیاسی و اقتصادی دولت‌ها تکیه داشته باشد، نمی‌تواند حمایت یکپارچه، پایدار و صمیمانه ملت‌های جهان را به دست آورد؛ از این رو، برای آنکه صلح شکست نخورد، باید بر <strong>همبستگی فکری و اخلاقی بشریت</strong> بنا شود.`
+      },
+      {
+        q: `ساختار راهبری یونسکو چگونه کار می‌کند؟`,
+        a: `یونسکو توسط سه رکن کلیدی هدایت می‌شود: <strong>کنفرانس عمومی</strong> (با حضور نمایندگان همه کشورهای عضو که خطوط اصلی کار را تعیین می‌کند)، <strong>دبیرخانه</strong> (که برنامه سازمان را تحت اختیار مدیرکل اجرا می‌کند) و <strong>هیئت اجرایی</strong> (که بر اجرای برنامه‌های سازمان نظارت دارد).`
+      },
+      {
+        q: `کارکردهای بنیادین یونسکو چگونه به منافع ملموس برای مردم تبدیل می‌شوند؟`,
+        a: `یونسکو استانداردها را تدوین می‌کند، ابزارهای کاربردی می‌سازد و دانش توسعه می‌دهد. کارکردهای بنیادین سازمان گفت‌وگوهای میان تصمیم‌گیرندگان بین‌المللی را از طریق ۵۳ دفتر میدانی، ۲۰۱ کمیسیون ملی و ۱۳۸ مؤسسه و مرکز به سیاست‌ها، برنامه‌ها و اقدامات محلی تبدیل می‌کنند که زندگی روزمره مردم را بهبود می‌بخشند.`
+      },
+      {
+        q: `اولویت‌های جهانی و ابتکارهای معاصر یونسکو کدام‌اند؟`,
+        a: `در کنار بخش‌های تخصصی آموزش، علوم طبیعی، علوم اجتماعی و انسانی، فرهنگ، ارتباطات و کمیسیون اقیانوس‌شناسی، یونسکو دو اولویت فراگیر دارد: <strong>اولویت آفریقا</strong> (تمرکز بر آموزش، فرهنگ و نوآوری برای توانمندسازی جوامع آفریقایی) و <strong>اولویت برابری جنسیتی</strong> (توانمندسازی زنان و مردان از طریق آموزش، شمول و فرصت‌های برابر).`
+      },
+      {
+        q: `سیاست‌های شفافیت، حقوق بشر و ایمنی در یونسکو بر چه اصولی استوارند؟`,
+        a: `بر اساس اسناد معرفی یونسکو، سازمان سیاست عدم مدارا در برابر هرگونه آزار و اذیت را اجرا می‌کند، سازوکار حفاظت از حقوق بشر (رویه ۱۰۴)، تعهدات زیست‌محیطی و اجتماعی، سیاست دسترسی به اطلاعات و سازوکار پاسخگویی ذی‌نفعان (<bdi dir="ltr">SRM</bdi>) را به کار می‌گیرد.`
+      },
+      {
+        q: `بیست‌ویکمین نشست کمیته میراث فرهنگی ناملموس چه زمانی و کجا برگزار می‌شود؟`,
+        a: `بر اساس اطلاعیه مندرج در منبع، بیست‌ویکمین نشست کمیته بین‌دولتی پاسداری از میراث فرهنگی ناملموس از تاریخ ۳۰ نوامبر تا ۵ دسامبر ۲۰۲۶ (<bdi dir="ltr">30 November – 5 December 2026</bdi>) در شهر شیامن کشور چین (<bdi dir="ltr">Xiamen, China</bdi>) برگزار خواهد شد.`
+      }
+    ];
+
+    let currentSlideIndex = 0;
+
+    function selectTimelineStep(index) {
+      const item = TIMELINE_DATA[index];
+      if (!item) return;
+
+      const btns = document.querySelectorAll('.timeline-step-btn');
+      btns.forEach(function(btn, idx) {
+        const isActive = idx === index;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const tagEl = document.getElementById('timeline-detail-tag');
+      const titleEl = document.getElementById('timeline-detail-title');
+      const descEl = document.getElementById('timeline-detail-desc');
+      const listEl = document.getElementById('timeline-detail-list');
+      const svgHost = document.getElementById('timeline-svg-host');
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (svgHost) svgHost.innerHTML = item.svg;
+      if (listEl) {
+        listEl.innerHTML = item.highlights.map(function(h) {
+          return `<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2.5" style="flex-shrink:0;margin-top:4px;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${h}</span></li>`;
+        }).join('');
+      }
+    }
+
+    function selectGovBody(index) {
+      const cards = document.querySelectorAll('.gov-card');
+      cards.forEach(function(card, idx) {
+        card.classList.toggle('active', idx === index);
+      });
+
+      const nodeIds = ['gov-node-0', 'gov-node-1', 'gov-node-2'];
+      nodeIds.forEach(function(id, idx) {
+        const g = document.getElementById(id);
+        if (!g) return;
+        const rect = g.querySelector('rect');
+        const texts = g.querySelectorAll('text');
+        if (!rect) return;
+        if (idx === index) {
+          rect.setAttribute('fill', 'var(--primary)');
+          rect.setAttribute('stroke', 'var(--navy-deep)');
+          if (texts[0]) texts[0].setAttribute('fill', 'var(--on-primary)');
+          for (let t = 1; t < texts.length; t++) {
+            texts[t].setAttribute('fill', 'var(--accent-pale)');
+          }
+        } else {
+          rect.setAttribute('fill', 'var(--surface-container-low)');
+          rect.setAttribute('stroke', 'var(--outline)');
+          if (texts[0]) texts[0].setAttribute('fill', 'var(--navy-deep)');
+          for (let t = 1; t < texts.length; t++) {
+            texts[t].setAttribute('fill', 'var(--on-surface-variant)');
+          }
+        }
+      });
+    }
+
+    function renderExpertiseCards() {
+      const grid = document.getElementById('expertise-grid');
+      if (!grid) return;
+
+      grid.innerHTML = EXPERTISE_CARDS.map(function(card, idx) {
+        return `<div class="flip-card" data-cat="${card.cat}" id="flip-card-${idx}">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-md);">
+                  <div class="flip-icon-wrap">${card.icon}</div>
+                  <span class="flip-cat">${card.catLabel}</span>
+                </div>
+                <h3>${card.title}</h3>
+                <p style="margin-top:var(--space-xs);">${card.frontDesc}</p>
+              </div>
+              <button type="button" class="flip-action-btn" aria-pressed="false" onclick="toggleFlipCard(${idx}, this)">
+                <span>جزئیات و کارکرد</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <h4>${card.backTitle}</h4>
+                <p>${card.backDesc}</p>
+              </div>
+              <button type="button" class="flip-action-btn" onclick="toggleFlipCard(${idx}, this)">
+                <span>بازگشت به رویه کارت</span>
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleFlipCard(idx, btnEl) {
+      const card = document.getElementById(`flip-card-${idx}`);
+      if (!card) return;
+      const isFlipped = card.classList.toggle('flipped');
+      const frontBtn = card.querySelector('.flip-front .flip-action-btn');
+      if (frontBtn) frontBtn.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+      if (btnEl && btnEl.closest('.flip-front')) {
+        const backBtn = card.querySelector('.flip-back .flip-action-btn');
+        if (backBtn) backBtn.focus();
+      } else if (frontBtn) {
+        frontBtn.focus();
+      }
+    }
+
+    function filterExpertise(cat, btn) {
+      const buttons = document.querySelectorAll('.filter-bar .filter-btn');
+      buttons.forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+
+      const cards = document.querySelectorAll('#expertise-grid .flip-card');
+      cards.forEach(function(card) {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden-card');
+        } else {
+          card.classList.add('hidden-card');
+        }
+      });
+    }
+
+    function renderTapestryShowcase() {
+      const thumbsHost = document.getElementById('slide-thumbs-bar');
+      const gridHost = document.getElementById('gallery-grid-view');
+
+      if (thumbsHost) {
+        thumbsHost.innerHTML = TAPESTRY_SLIDES.map(function(slide, idx) {
+          const activeClass = idx === 0 ? ' active' : '';
+          return `<button type="button" class="slide-thumb-btn${activeClass}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" onclick="selectSlide(${idx})">
+            <span class="thumb-num">اسلاید ${idx + 1}</span>
+            <span class="thumb-name">${slide.title.replace(/^پلاک \d+:\s*/, '')}</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (gridHost) {
+        gridHost.innerHTML = TAPESTRY_SLIDES.map(function(slide) {
+          return `<article class="gallery-plate-card">
+            <div>${slide.svg}</div>
+            <div class="gallery-plate-body">
+              <h3>${slide.title}</h3>
+              <p>${slide.desc}</p>
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      selectSlide(0);
+    }
+
+    function selectSlide(idx) {
+      if (idx < 0) idx = TAPESTRY_SLIDES.length - 1;
+      if (idx >= TAPESTRY_SLIDES.length) idx = 0;
+      currentSlideIndex = idx;
+
+      const slide = TAPESTRY_SLIDES[idx];
+      const frameEl = document.getElementById('active-slide-frame');
+      const titleEl = document.getElementById('active-slide-title');
+      const descEl = document.getElementById('active-slide-desc');
+      const counterEl = document.getElementById('slide-counter-label');
+
+      if (frameEl && slide) frameEl.innerHTML = slide.svg;
+      if (titleEl && slide) titleEl.textContent = slide.title;
+      if (descEl && slide) descEl.textContent = slide.desc;
+      if (counterEl) {
+        const persianDigits = ['۱', '۲', '۳', '۴', '۵', '۶'];
+        counterEl.textContent = `اسلاید ${persianDigits[idx] || (idx + 1)} از ۶`;
+      }
+
+      const thumbBtns = document.querySelectorAll('.slide-thumb-btn');
+      thumbBtns.forEach(function(btn, i) {
+        const isCurrent = i === idx;
+        btn.classList.toggle('active', isCurrent);
+        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+    }
+
+    function stepSlide(delta) {
+      selectSlide(currentSlideIndex + delta);
+    }
+
+    function setShowcaseMode(mode) {
+      const stageView = document.getElementById('slide-stage-view');
+      const gridView = document.getElementById('gallery-grid-view');
+      const stageBtn = document.getElementById('mode-stage-btn');
+      const gridBtn = document.getElementById('mode-grid-btn');
+      const navControls = document.getElementById('stage-nav-controls');
+
+      if (mode === 'grid') {
+        if (stageView) stageView.classList.add('hidden-stage');
+        if (gridView) gridView.classList.add('active');
+        if (stageBtn) stageBtn.classList.remove('active');
+        if (gridBtn) gridBtn.classList.add('active');
+        if (navControls) navControls.style.display = 'none';
+      } else {
+        if (stageView) stageView.classList.remove('hidden-stage');
+        if (gridView) gridView.classList.remove('active');
+        if (stageBtn) stageBtn.classList.add('active');
+        if (gridBtn) gridBtn.classList.remove('active');
+        if (navControls) navControls.style.display = 'flex';
+      }
+    }
+
+    function switchDirectory(key, btnEl) {
+      const items = DIRECTORY_DATA[key];
+      const host = document.getElementById('directory-list-host');
+      if (!items || !host) return;
+
+      const tabs = document.querySelectorAll('.directory-tabs .filter-btn');
+      tabs.forEach(function(t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      host.innerHTML = items.map(function(item) {
+        return `<li class="directory-item">
+          <strong>${item.name}</strong>
+          <span>${item.desc}</span>
+        </li>`;
+      }).join('');
+    }
+
+    function renderFaq() {
+      const host = document.getElementById('faq-list-host');
+      if (!host) return;
+
+      host.innerHTML = FAQ_ITEMS.map(function(item, idx) {
+        const openClass = idx === 0 ? ' open' : '';
+        const expanded = idx === 0 ? 'true' : 'false';
+        return `<article class="faq-item${openClass}" id="faq-item-${idx}">
+          <button type="button" class="faq-trigger" aria-expanded="${expanded}" aria-controls="faq-panel-${idx}" onclick="toggleFaq(${idx}, this)">
+            <span>${item.q}</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-panel" id="faq-panel-${idx}">${item.a}</div>
+        </article>`;
+      }).join('');
+    }
+
+    function toggleFaq(idx, btn) {
+      const item = document.getElementById(`faq-item-${idx}`);
+      if (!item) return;
+      const isOpen = item.classList.toggle('open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function toggleMobileNav() {
+      const menu = document.getElementById('nav-menu');
+      const btn = document.getElementById('nav-toggle-btn');
+      if (!menu || !btn) return;
+      const isOpen = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function toPersianDigits(num) {
+      const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, function(d) {
+        return digits[Number(d)];
+      });
+    }
+
+    function animateCounter(el) {
+      if (!el || el.dataset.animated === 'true') return;
+      el.dataset.animated = 'true';
+      const target = Number(el.getAttribute('data-count-to'));
+      if (!target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = toPersianDigits(target);
+        return;
+      }
+      const duration = 650;
+      const start = performance.now();
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = toPersianDigits(current);
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          el.textContent = toPersianDigits(target);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function setupScrollObservers() {
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              const counters = entry.target.querySelectorAll('[data-count-to]');
+              counters.forEach(animateCounter);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(function(el) {
+          obs.observe(el);
+        });
+      } else {
+        reveals.forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const navObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function(link) {
+                link.classList.toggle('active', link.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px' });
+        sections.forEach(function(sec) {
+          navObs.observe(sec);
+        });
+      }
+
+      const nav = document.getElementById('main-nav');
+      window.addEventListener('scroll', function() {
+        if (!nav) return;
+        nav.classList.toggle('scrolled', window.scrollY > 12);
+      }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectTimelineStep(0);
+      renderExpertiseCards();
+      renderTapestryShowcase();
+      switchDirectory('networks', document.querySelector('.directory-tabs .filter-btn'));
+      renderFaq();
+      setupScrollObservers();
+
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          const menu = document.getElementById('nav-menu');
+          const btn = document.getElementById('nav-toggle-btn');
+          if (menu && menu.classList.contains('open')) {
+            menu.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
